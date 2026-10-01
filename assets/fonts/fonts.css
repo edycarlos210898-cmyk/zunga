@@ -1,0 +1,15 @@
+/* Baloo 2 e Nunito (SIL Open Font License 1.1, ver OFL-*.txt), subconjunto latino. */
+@font-face {
+  font-family: 'Baloo 2';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url(baloo2-latin.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-weight: 200 1000;
+  font-display: swap;
+  src: url(nunito-latin.woff2) format('woff2');
+}

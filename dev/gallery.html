@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="pt-AO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Zunga — galeria de arte</title>
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<style>
+  body { margin: 0; padding: 16px; background: #fff8ea; font-family: Nunito, system-ui, sans-serif; color: #3b2416; }
+  h2 { font-family: 'Baloo 2', sans-serif; margin: 18px 0 8px; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; }
+  .row > * { background: #fff; border-radius: 12px; padding: 6px; box-shadow: 0 0 0 2px #f6e6c6; }
+  .pico { width: 72px; height: 72px; }
+  .ico { width: 44px; height: 44px; }
+  .ico.wide { width: 55px; }
+  .bowl { width: 130px; }
+  .avatar { width: 70px; height: 76px; }
+  .portrait { width: 70px; }
+  .thumb { width: 240px; height: 150px; }
+  svg.scene { width: 400px; height: 400px; }
+  svg.people { width: 640px; height: 140px; }
+  .cloud { animation: none; }
+</style>
+</head>
+<body>
+<div id="out"></div>
+<script type="module">
+import * as A from '../src/art.js';
+A.installSprite();
+const prods = ['banana','laranja','tomate','ginguba','abacate'];
+const icons = ['money','star','sun','moon','rain','hot','bag','basket','people','hammer','clipboard','megaphone','lock','check','truck','trash','up','gear','close','warn','clock','hourglass','fire','swap','tag','sleep','home','bread','pin','store'];
+let rng = (() => { let s = 7; return () => (s = (s * 16807) % 2147483647) / 2147483647; })();
+const looks = Array.from({ length: 10 }, () => A.makeLook(rng));
+const h = [];
+h.push('<h2>Produtos</h2><div class="row">' + prods.map((p) => A.productIcon(p)).join('') + A.coin('pico') + A.note('pico') + '</div>');
+h.push('<h2>Ícones</h2><div class="row">' + icons.map((i) => A.icon(i)).join('') + '</div>');
+h.push('<h2>Bacias</h2><div class="row">' + prods.map((p, i) => A.bowl(p, [1, 0.7, 0.4, 0.15, 1][i], i)).join('') + A.bowl(null, 0, 0) + '</div>');
+h.push('<h2>Pessoas</h2><div class="row"><svg class="people" viewBox="0 0 640 130">' + looks.map((l, i) => `<g transform="translate(${i * 64} 0)">${A.person(l)}</g>`).join('') + '</svg></div>');
+h.push('<div class="row"><svg class="people" viewBox="0 0 640 130">' + [A.SELLER_LOOK, A.STAFF_LOOKS.rosa, A.STAFF_LOOKS.teresa, ...looks.slice(0,4)].map((l, i) => `<g transform="translate(${i * 64} 0)">${A.person(l, { view: 'front', mood: i === 0 ? 'shout' : 'happy', raised: i === 0 })}</g>`).join('') + '</svg></div>');
+h.push('<div class="row">' + looks.map((l) => A.avatar(l)).join('') + '</div>');
+h.push('<div class="row"><svg class="people" viewBox="0 0 700 150">' + looks.slice(0, 5).map((l, i) => `<g transform="translate(${i * 140} 0)">${A.personBack(l)}</g>`).join('') + '</svg></div>');
+h.push('<h2>Fases da banca</h2><div class="row">' + [0,1,2,3,4].map((s) => A.stageThumb(s)).join('') + '</div>');
+h.push('<h2>Cenários</h2><div class="row">');
+for (const loc of ['rua', 'padaria', 'paragem']) {
+  const bg = A.background(loc);
+  const sky = A.skyAt(10 * 60);
+  const goods = prods.map((p) => ({ pid: p, fill: 0.8 }));
+  h.push(`<svg class="scene" viewBox="0 0 400 400" style="--far:${sky.far}"><defs><linearGradient id="g${loc}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${sky.top}"/><stop offset="1" stop-color="${sky.bottom}"/></linearGradient></defs><rect width="400" height="400" fill="url(#g${loc})"/>${A.clouds()}${bg.base}${A.stall(loc === 'rua' ? 0 : loc === 'padaria' ? 3 : 4, goods, { helpers: [A.STAFF_LOOKS.rosa] })}<g transform="translate(-3 280)">${A.personBack(looks[1])}</g><g transform="translate(130 280)">${A.personBack(looks[2])}</g></svg>`);
+}
+h.push('</div>');
+h.push('<h2>Noite</h2><div class="row">');
+{
+  const bg = A.background('rua'); const sky = A.skyAt(21 * 60);
+  h.push(`<svg class="scene" viewBox="0 0 400 400" style="--far:${sky.far}"><defs><linearGradient id="gn" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${sky.top}"/><stop offset="1" stop-color="${sky.bottom}"/></linearGradient></defs><rect width="400" height="400" fill="url(#gn)"/>${A.stars()}${bg.base}${A.stall(2, prods.map((p) => ({ pid: p, fill: .6 })))}<rect width="400" height="400" fill="#0b1033" opacity="${sky.dark}"/>${bg.lights}</svg>`);
+}
+h.push('</div>');
+document.getElementById('out').innerHTML = h.join('');
+</script>
+</body>
+</html>

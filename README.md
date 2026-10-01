@@ -62,14 +62,27 @@ deita-se fora e a reputação cai.
 
 ```
 index.html          ecrã único do jogo
-styles.css          visual (mobile-first)
+styles.css          visual da interface (mobile-first, padrão samakaka)
 src/data.js         todo o conteúdo e números de balanceamento
 src/engine.js       lógica pura: economia, simulação online/offline, missões
-src/main.js         interface, clientes, pregão, combos, folhas e relatório offline
+src/art.js          toda a arte, desenhada em SVG: personagens, produtos, bacias,
+                    banca (5 fases), ruas (Bairro, Padaria, Paragem), céu, dinheiro, ícones
+src/main.js         interface, rua animada, clientes, pregão, combos, folhas e relatório offline
+assets/fonts/       Baloo 2 e Nunito (SIL OFL), incluídas para funcionar offline
+dev/gallery.html    galeria com todos os desenhos (abre em /dev/gallery.html)
 tests/              testes da lógica (node --test)
 scripts/serve.mjs   servidor estático para desenvolvimento
 docs/GDD.md         documento de design completo
 ```
+
+### Arte
+
+Não há imagens: tudo é desenhado em código (`src/art.js`), num só estilo — contorno castanho-escuro,
+cores quentes de Luanda e panos com padrão samakaka. Isto mantém o jogo leve (sem downloads de
+imagens), nítido em qualquer ecrã e fácil de variar: cada cliente é gerado com tom de pele, roupa,
+penteado (lenço, tranças, carrapito, boné…) e acessórios diferentes. O céu muda com a hora do jogo;
+à noite acendem-se as janelas, os candeeiros e o candeeiro da banca. A chuva e o calor têm efeito
+visual próprio.
 
 A simulação usa um único caminho de código para o jogo aberto e para o tempo offline
 (`engine.advance`), em passos de 1 segundo. **1 segundo real = 1 minuto de jogo**, por isso

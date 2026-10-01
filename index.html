@@ -3,22 +3,23 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
-  <meta name="theme-color" content="#7a2e12">
+  <meta name="theme-color" content="#b7431a">
   <meta name="description" content="A Zunga — da bacia ao mercado. Começa com uma bacia de banana e constrói um império.">
   <title>A Zunga</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍌</text></svg>">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/baloo2-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <div id="app">
     <header class="topbar">
-      <div class="money" id="money">5.000 Kz</div>
+      <div class="money" id="money"><span class="money-ico" id="moneyIco"></span><span id="moneyVal">5.000 Kz</span></div>
       <div class="chips">
-        <span class="chip" id="rep" title="Reputação">⭐ 50</span>
-        <span class="chip" id="clock" title="Hora do jogo">☀️ 06:00</span>
-        <span class="chip event" id="event" hidden></span>
+        <span class="chip" id="rep" title="Reputação"></span>
+        <span class="chip" id="clock" title="Hora do jogo"></span>
       </div>
-      <button class="icon-btn" id="settingsBtn" aria-label="Definições">⚙️</button>
+      <button class="icon-btn" id="settingsBtn" aria-label="Definições"></button>
     </header>
 
     <nav class="ponto-tabs" id="pontoTabs"></nav>
@@ -26,37 +27,57 @@
     <button class="mission" id="missionBanner"></button>
 
     <section class="scene" id="scene">
-      <div class="sky" id="sky"></div>
-      <div class="backdrop" id="backdrop"></div>
+      <svg id="world" viewBox="0 0 400 400" preserveAspectRatio="xMidYMax slice" aria-label="Rua">
+        <defs>
+          <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop id="skyTop" offset="0" stop-color="#4fa8e8"/>
+            <stop id="skyBot" offset="1" stop-color="#cfefff"/>
+          </linearGradient>
+        </defs>
+        <rect width="400" height="400" fill="url(#skyGrad)"/>
+        <g id="stars" opacity="0"></g>
+        <g id="sun"></g>
+        <g id="clouds"></g>
+        <g id="bg"></g>
+        <g id="walkersBack"></g>
+        <g id="stallLayer" transform="translate(200 318) scale(1.15) translate(-200 -318)" pointer-events="none"></g>
+        <g id="traffic" pointer-events="none"></g>
+        <g id="walkersFront"></g>
+        <g id="fgCustomers" pointer-events="none"></g>
+        <rect id="nightTint" width="400" height="400" fill="#0b1033" opacity="0" pointer-events="none"/>
+        <g id="lights" opacity="0" pointer-events="none"></g>
+      </svg>
+      <div class="weather" id="weather"></div>
       <div class="queue" id="queue"></div>
-      <div class="road" id="road"></div>
-      <div class="stall" id="stall"></div>
+      <div class="event-banner" id="eventBanner" hidden></div>
       <div class="floaters" id="floaters"></div>
       <div class="combo" id="combo"></div>
       <div class="splash" id="splash"></div>
     </section>
 
-    <section class="slots" id="slots"></section>
-
-    <section class="pregao-row">
+    <section class="counter">
+      <div class="slots" id="slots"></div>
       <button class="pregao-btn" id="pregaoBtn">
-        <span class="pregao-label" id="pregaoLabel">📣 Segura para o pregão</span>
-        <span class="meter"><span class="zone good"></span><span class="zone perfect"></span><span class="needle" id="needle"></span></span>
+        <span class="pregao-ico" id="pregaoIco"></span>
+        <span class="pregao-main">
+          <span class="pregao-label" id="pregaoLabel">Segura para o pregão</span>
+          <span class="meter"><span class="zone good"></span><span class="zone perfect"></span><span class="needle" id="needle"></span></span>
+        </span>
       </button>
     </section>
 
     <nav class="tabbar" id="tabbar">
-      <button data-sheet="stock">🧺<span>Stock</span></button>
-      <button data-sheet="equipa">👥<span>Equipa</span></button>
-      <button data-sheet="melhorias">🛠️<span>Melhorias</span></button>
-      <button data-sheet="missoes">📋<span>Missões</span></button>
+      <button data-sheet="stock"><span class="tab-ico" data-icon="basket"></span><span>Stock</span></button>
+      <button data-sheet="equipa"><span class="tab-ico" data-icon="people"></span><span>Equipa</span></button>
+      <button data-sheet="melhorias"><span class="tab-ico" data-icon="hammer"></span><span>Melhorias</span></button>
+      <button data-sheet="missoes"><span class="tab-ico" data-icon="clipboard"></span><span>Missões</span></button>
     </nav>
 
     <div class="sheet-backdrop" id="sheetBackdrop" hidden></div>
     <section class="sheet" id="sheet" hidden>
       <header class="sheet-head">
         <h2 id="sheetTitle"></h2>
-        <button class="icon-btn" id="sheetClose" aria-label="Fechar">✕</button>
+        <button class="icon-btn light" id="sheetClose" aria-label="Fechar"></button>
       </header>
       <div class="sheet-body" id="sheetBody"></div>
     </section>
@@ -66,6 +87,7 @@
     </div>
 
     <div class="toasts" id="toasts"></div>
+    <div class="flyers" id="flyers"></div>
   </div>
   <script type="module" src="src/main.js"></script>
 </body>
